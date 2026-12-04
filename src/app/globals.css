@@ -178,6 +178,16 @@
   animation: enter-up var(--dur-4) var(--ease-out) both;
   animation-delay: calc(var(--d, 0) * 1ms);
 }
+/* Largest hero text: rises without fading, so it paints on the first frame (counts as LCP). */
+@keyframes rise {
+  from {
+    transform: translateY(16px);
+  }
+}
+.enter-rise {
+  animation: rise var(--dur-4) var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
 .mask-enter {
   animation: mask-reveal 1100ms var(--ease-out) both;
   animation-delay: calc(var(--d, 0) * 1ms);

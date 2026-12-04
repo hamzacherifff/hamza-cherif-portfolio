@@ -35,15 +35,15 @@ export function Hero({ locale }: { locale: Locale }) {
 
           <h1 id="hero-title" className="mt-7 text-[clamp(2.6rem,6.6vw,5.6rem)] leading-[0.95] font-medium tracking-[-0.045em]">
             <span className="sr-only">Hamza Cherif. </span>
-            <span className="enter block" style={{ ["--d" as string]: 220 }}>
+            <span className="enter-rise block" style={{ ["--d" as string]: 220 }}>
               {d.hero.titleA}
             </span>
-            <span className="enter display block text-[1.02em] text-accent italic" style={{ ["--d" as string]: 320 }}>
+            <span className="enter-rise display block text-[1.02em] text-accent italic" style={{ ["--d" as string]: 320 }}>
               {d.hero.titleB}
             </span>
           </h1>
 
-          <p className="enter mt-7 max-w-[36rem] text-[17px] leading-relaxed text-muted" style={{ ["--d" as string]: 440 }}>
+          <p className="enter-rise mt-7 max-w-[36rem] text-[17px] leading-relaxed text-muted" style={{ ["--d" as string]: 440 }}>
             {d.hero.lead}
           </p>
 
