@@ -1,0 +1,42 @@
+{
+  "name": "hamza-cherif-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check:content": "vitest run tests/unit/content.test.ts",
+    "check:privacy": "python scripts/check-privacy.py"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "dependencies": {
+    "lucide-react": "^1.87.0",
+    "motion": "^14.14.0",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "license": "UNLICENSED",
+  "description": "Personal portfolio of Hamza Cherif: evidence-first, bilingual (EN/FR), with a live BM25 search over his work."
+}

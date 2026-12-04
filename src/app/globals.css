@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens. Documented in DESIGN_SYSTEM.md and MOTION_SYSTEM.md.
+   Dark is the primary art direction; light is designed, not inverted.
+   ------------------------------------------------------------------ */
+
+:root {
+  color-scheme: light;
+  --bg: #f4f1ea;
+  --bg-raised: #fbf9f4;
+  --bg-sunken: #ebe7dd;
+  --line: #d9d3c6;
+  --line-strong: #b9b2a2;
+  --fg: #151412;
+  --fg-muted: #57534a;
+  --fg-faint: #6b665c;
+  --accent: #b83c0b;
+  --accent-soft: rgb(184 60 11 / 0.1);
+  --accent-ink: #fbf9f4;
+  --data-1: #b83c0b;
+  --data-2: #3f5f80;
+  --data-3: #8a7440;
+  --data-4: #9a958a;
+  --portrait-tint: rgb(244 241 234 / 0);
+  --shadow: 0 1px 0 rgb(21 20 18 / 0.04), 0 12px 32px -16px rgb(21 20 18 / 0.18);
+
+  /* motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 420ms;
+  --dur-4: 700ms;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e0e0d;
+  --bg-raised: #161614;
+  --bg-sunken: #0a0a09;
+  --line: #2a2926;
+  --line-strong: #44423d;
+  --fg: #eeebe4;
+  --fg-muted: #a8a49a;
+  --fg-faint: #8a867d;
+  --accent: #ff7a3d;
+  --accent-soft: rgb(255 122 61 / 0.12);
+  --accent-ink: #0e0e0d;
+  --data-1: #ff7a3d;
+  --data-2: #8fa9c4;
+  --data-3: #cdbb8c;
+  --data-4: #6b6860;
+  --portrait-tint: rgb(14 14 13 / 0.12);
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.03), 0 18px 40px -20px rgb(0 0 0 / 0.7);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-raised: var(--bg-raised);
+  --color-sunken: var(--bg-sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-faint: var(--fg-faint);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif-display), ui-serif, Georgia, serif;
+  --font-mono: var(--font-mono-code), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  /* Grid children may shrink below their content width (prevents wide SVGs/tables pushing the page sideways). */
+  .grid > * { min-width: 0; }
+  html {
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  a {
+    text-underline-offset: 0.2em;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .display {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 0.98;
+  }
+  .hairline {
+    border-color: var(--line);
+  }
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size var(--dur-3) var(--ease-out);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+  .grain {
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .prose-body p + p {
+    margin-top: 1em;
+  }
+}
+
+/* Reveal on scroll (progressive enhancement: content is visible without JS). */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--dur-4) var(--ease-out),
+    transform var(--dur-4) var(--ease-out);
+  transition-delay: calc(var(--reveal-delay, 0) * 1ms);
+}
+.js [data-reveal][data-shown] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Initial entrance: staggered, short, never blocks content for long. */
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes mask-reveal {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.enter {
+  animation: enter-up var(--dur-4) var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+.mask-enter {
+  animation: mask-reveal 1100ms var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  80%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.pulse-ring {
+  animation: pulse-ring 2.4s var(--ease-out) infinite;
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.flow {
+  stroke-dasharray: 4 8;
+  animation: dash-flow 1.2s linear infinite;
+}
+.paused .flow,
+.paused .pulse-ring {
+  animation-play-state: paused;
+}
+
+/* ---------- View transitions (React <ViewTransition>) ---------- */
+::view-transition-old(.page-exit) {
+  animation: 160ms var(--ease-in-out) both vt-fade-out;
+}
+::view-transition-new(.page-enter) {
+  animation: 380ms var(--ease-out) 80ms both vt-rise-in;
+}
+::view-transition-group(.morph) {
+  animation-duration: 480ms;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 50;
+}
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Theme switch: circular reveal from the toggle. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.theme-reveal::view-transition-new(root) {
+  animation: theme-clip 520ms var(--ease-in-out) both;
+}
+@keyframes theme-clip {
+  from {
+    clip-path: circle(0 at var(--tx, 50%) var(--ty, 0%));
+  }
+  to {
+    clip-path: circle(var(--tr, 150%) at var(--tx, 50%) var(--ty, 0%));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  .pulse-ring,
+  .flow {
+    animation: none !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
