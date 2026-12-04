@@ -14,6 +14,7 @@ _Last updated: 2026-12-04_
 - SEO: canonical + hreflang, sitemap, robots, JSON-LD Person/WebSite (no Imperial claim), OG images
 - Tests: 32 unit, 96 e2e (smoke, features, responsive 320–1920, axe WCAG 2.2 AA tags in both themes, desktop + mobile)
 - Privacy gate script; Gitleaks + full test suite in CI
+- SEO for name queries: ProfilePage + Person + WebSite JSON-LD, per-section OG cards, favicon.ico + manifest icons, robots meta, host redirects ready for a custom domain, `tests/e2e/seo.spec.ts` crawl check (see `docs/SEO_GUIDE.md`)
 - Docs: README, CLAUDE.md, architecture, design system, motion, adding content, deployment, security, content inventory, learning guide, design review
 
 ## Quality results (local, 2026-12-04)
@@ -22,8 +23,8 @@ _Last updated: 2026-12-04_
 | --- | --- |
 | `tsc --noEmit` | 0 errors |
 | ESLint | 0 errors, 0 warnings |
-| Vitest | 32 / 32 passed |
-| Playwright (desktop + mobile) | 96 / 96 passed |
+| Vitest | 40 / 40 passed |
+| Playwright (desktop + mobile) | 115 / 115 passed |
 | Privacy check | passed |
 | Lighthouse | measured on production via PageSpeed Insights, see below |
 
@@ -45,6 +46,8 @@ PageSpeed Insights (Lighthouse), Performance / Accessibility / Best practices / 
 The first mobile run reported NO_LCP because the hero heading and lead faded in from opacity 0; they now rise without fading.
 
 ## Waiting on the owner
+
+0. Custom domain: choose and buy (recommendation `hamzacherif.com` at Vercel, US$12.03/yr; options in `docs/SEO_GUIDE.md`). Then: Search Console domain verification.
 
 1. Confirm the public e-mail (`hamzacherif2005@gmail.com`) and the 🟡 items in `docs/CONTENT_INVENTORY.md`.
 2. Decide on a licence (currently none granted).

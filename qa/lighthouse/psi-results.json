@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://hamzacherif.vercel.app/en",
+    "strategy": "desktop",
+    "error": "Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'."
+  },
+  {
+    "url": "https://hamzacherif.vercel.app/en",
+    "strategy": "mobile",
+    "error": "Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'."
+  },
+  {
+    "url": "https://hamzacherif.vercel.app/en/work/internship-hunter-ai",
+    "strategy": "desktop",
+    "error": "Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'."
+  },
+  {
+    "url": "https://hamzacherif.vercel.app/en/work/internship-hunter-ai",
+    "strategy": "mobile",
+    "error": "Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'."
+  },
+  {
+    "url": "https://hamzacherif.vercel.app/fr",
+    "strategy": "desktop",
+    "error": "Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'."
+  },
+  {
+    "url": "https://hamzacherif.vercel.app/fr",
+    "strategy": "mobile",
+    "error": "Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'."
+  }
+]

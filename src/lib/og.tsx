@@ -1,5 +1,8 @@
 import { ImageResponse } from "next/og";
 import { SITE_URL } from "./site";
+import { getDictionary } from "@/i18n";
+import { isLocale } from "@/i18n/config";
+import { profile } from "@/content/profile";
 
 export const ogSize = { width: 1200, height: 630 };
 
@@ -28,4 +31,14 @@ export function ogCard({ eyebrow, title, accent, footer }: { eyebrow: string; ti
     ),
     ogSize,
   );
+}
+
+type SectionKey = "about" | "work" | "experience" | "research" | "contact" | "axodyn";
+
+/** Card for a section page: the name as eyebrow, the page title as headline, the role as footer. */
+export async function sectionCard(params: Promise<{ locale: string }>, key: SectionKey) {
+  const { locale: raw } = await params;
+  const locale = isLocale(raw) ? raw : "en";
+  const m = getDictionary(locale).meta[key];
+  return ogCard({ eyebrow: profile.name, title: m.title, accent: undefined, footer: `${profile.role[locale]} · ${profile.school}` });
 }

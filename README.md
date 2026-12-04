@@ -36,7 +36,7 @@ npm run dev            # http://localhost:3000
 ## Documentation
 
 [Architecture](docs/ARCHITECTURE.md) · [Design system](docs/DESIGN_SYSTEM.md) · [Motion](docs/MOTION_SYSTEM.md) ·
-[Adding content](docs/ADDING_PROJECTS.md) · [Deployment](docs/DEPLOYMENT.md) · [Security & privacy](docs/SECURITY.md) ·
+[Adding content](docs/ADDING_PROJECTS.md) · [Deployment](docs/DEPLOYMENT.md) · [SEO](docs/SEO_GUIDE.md) · [Security & privacy](docs/SECURITY.md) ·
 [Content inventory](docs/CONTENT_INVENTORY.md) · [Learning guide](docs/LEARNING_GUIDE.md) ·
 [Reference analysis](docs/REFERENCE_ANALYSIS.md) · [Design review](docs/FINAL_DESIGN_REVIEW.md) · [Status](PROJECT_STATUS.md)
 

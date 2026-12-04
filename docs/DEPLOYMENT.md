@@ -1,6 +1,6 @@
 # Deployment
 
-Free tier only: GitHub (public repo) + Vercel Hobby. No paid services, no payment method, no custom domain.
+Free tier only: GitHub (public repo) + Vercel Hobby. No paid services, no payment method. A custom domain is optional and needs the owner's purchase (see SEO_GUIDE.md).
 
 ## Production
 
@@ -28,11 +28,8 @@ E2E_BASE_URL=https://hamzacherif.vercel.app npx playwright test tests/e2e/smoke.
 node scripts/psi.mjs https://hamzacherif.vercel.app/en https://hamzacherif.vercel.app/en/work/internship-hunter-ai
 ```
 
-## Custom domain (later, optional, paid)
+## Custom domain
 
-Buy a domain at any registrar, add it in Vercel → Project → Domains, set `NEXT_PUBLIC_SITE_URL` to it and
-redeploy. Old `*.vercel.app` URLs keep working; canonical tags point to the new domain.
-
-## Rollback
-
-Vercel dashboard → Deployments → previous deployment → *Promote to Production*.
+Not bought yet. The options, prices and step-by-step switch are in [SEO_GUIDE.md](SEO_GUIDE.md) (sections 1 and 3).
+In short: buy at Vercel, attach apex and www, set `NEXT_PUBLIC_SITE_URL`, redeploy. `next.config.ts` then
+308-redirects `hamzacherif.vercel.app` and the www/apex variant to the canonical domain.

@@ -4,7 +4,7 @@ import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
 import { education } from "@/content/education";
 import { languages } from "@/content/profile";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, profilePageJsonLd, withName } from "@/lib/seo";
 import { Page } from "@/components/Page";
 import { StatusBadge, StatusMark } from "@/components/ui/Status";
 import { Parallax } from "@/components/ui/Parallax";
@@ -27,6 +27,7 @@ export default async function About({ params }: Props) {
   const a = d.aboutPage;
   return (
     <Page>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd(locale, "/about", withName(d.meta.about.title))) }} />
       <div className="wrap grid gap-12 pt-12 md:pt-20 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <p className="eyebrow enter">{a.eyebrow}</p>

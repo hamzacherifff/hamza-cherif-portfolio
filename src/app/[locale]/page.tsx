@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, profilePageJsonLd } from "@/lib/seo";
 import { href } from "@/lib/site";
 import { research } from "@/content/research";
 import { Page, SectionHead } from "@/components/Page";
@@ -31,6 +31,7 @@ export default async function Home({ params }: Props) {
   const d = getDictionary(locale);
   return (
     <Page>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd(locale, "", d.meta.homeTitle)) }} />
       <Hero locale={locale} />
 
       <section id="search" aria-labelledby="search-title" className="scroll-mt-20 border-t border-line">

@@ -5,7 +5,7 @@ import "../globals.css";
 import { isLocale, locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
 import { SITE_URL } from "@/lib/site";
-import { personJsonLd } from "@/lib/seo";
+import { siteJsonLd } from "@/lib/seo";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CommandPalette } from "@/components/CommandPalette";
@@ -31,7 +31,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: d.meta.homeDescription,
     authors: [{ name: "Hamza Cherif" }],
     creator: "Hamza Cherif",
+    applicationName: "Hamza Cherif",
     formatDetection: { telephone: false },
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+    // Optional HTML-tag verification for Google Search Console (the DNS TXT record is preferred; see docs/SEO_GUIDE.md).
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
   };
 }
 
@@ -56,7 +60,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     <html lang={locale} data-theme="dark" suppressHydrationWarning className={`${inter.variable} ${serif.variable} ${mono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd(locale)) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd(locale)) }} />
       </head>
       <body className="antialiased">
         <a

@@ -20,6 +20,20 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: { globalNotFound: true },
   images: { formats: ["image/avif", "image/webp"], qualities: [75, 85] },
+  /**
+   * One canonical host. When NEXT_PUBLIC_SITE_URL is a custom domain, the Vercel production host and
+   * the www variant redirect permanently (308) to it, path and query kept. Preview deployments
+   * (other *.vercel.app hosts) are untouched; Vercel already serves them with noindex.
+   */
+  async redirects() {
+    const canonical = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://hamzacherif.vercel.app");
+    const target = canonical.origin;
+    const alternates = ["hamzacherif.vercel.app", canonical.host.startsWith("www.") ? canonical.host.slice(4) : `www.${canonical.host}`].filter(
+      (h) => h !== canonical.host,
+    );
+    if (canonical.host === "hamzacherif.vercel.app") return [];
+    return alternates.map((host) => ({ source: "/:path*", has: [{ type: "host" as const, value: host }], destination: `${target}/:path*`, permanent: true }));
+  },
   async headers() {
     const security = [
       { key: "X-Content-Type-Options", value: "nosniff" },
