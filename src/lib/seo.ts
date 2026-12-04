@@ -94,8 +94,8 @@ export function profilePageJsonLd(locale: Locale, path: "" | "/about", name: str
     name,
     inLanguage: locale,
     isPartOf: { "@id": WEBSITE_ID },
-    dateCreated: SITE_LAUNCHED,
-    dateModified: CONTENT_VERIFIED,
+    dateCreated: `${SITE_LAUNCHED}T00:00:00+01:00`, // Google expects a full ISO 8601 date-time with zone (Paris)
+    dateModified: `${CONTENT_VERIFIED}T00:00:00+01:00`,
     mainEntity: person(locale),
   };
 }

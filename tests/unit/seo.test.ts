@@ -19,7 +19,7 @@ describe("structured data", () => {
       const page = profilePageJsonLd(locale, "", "Hamza Cherif");
       expect(page["@type"]).toBe("ProfilePage");
       expect(page.mainEntity["@id"]).toBe(siteJsonLd(locale)["@graph"][0]!["@id"]);
-      expect(page.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(page.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/);
     });
 
     it(`${locale}: no pending credential, no phone in structured data`, () => {
