@@ -10,7 +10,7 @@ _Last updated: 2026-12-04_
 - Signature: "Search my work" (client-side BM25 with explanations, lenses)
 - IH case study: interactive architecture, scoring demo (synthetic data), benchmark chart + table + caveats, decisions, gallery, limitations
 - Dark / light / system theme without flash; command palette (Ctrl/Cmd + K); view transitions; reduced motion
-- Redacted CVs (phone removed irreversibly, one page each), EXIF-stripped images
+- Redacted CVs (phone removed irreversibly, one page each; contact line `contact@hamzacherif.com | hamzacherif.com | Lille`, approved by the owner 2026-12-04), EXIF-stripped images
 - SEO: canonical + hreflang, sitemap, robots, JSON-LD Person/WebSite (no Imperial claim), OG images
 - Tests: 32 unit, 96 e2e (smoke, features, responsive 320–1920, axe WCAG 2.2 AA tags in both themes, desktop + mobile)
 - Privacy gate script; Gitleaks + full test suite in CI
@@ -54,7 +54,7 @@ The first mobile run reported NO_LCP because the hero heading and lead faded in 
 
 0. Vercel asks for a billing address on the payment method (Dashboard → Settings → Billing). (GitHub profile Website and LinkedIn Contact info → Website (Portfolio) set to `https://hamzacherif.com` on 2026-12-04.)
 
-1. Confirm the 🟡 items in `docs/CONTENT_INVENTORY.md`. Approve the CVs with `contact@hamzacherif.com` (prepared outside the repo) before `public/cv/` is replaced; enable 2FA on the Zoho account (see `EMAIL_SETUP.md`).
+1. Confirm the 🟡 items in `docs/CONTENT_INVENTORY.md`. Enable 2FA on the Zoho account (see `EMAIL_SETUP.md`).
 2. Decide on a licence (currently none granted).
 3. When Imperial's decision arrives: set `imperialAdmission` in `src/content/education.ts`.
 4. When the McKinsey certificate arrives: update `aboutPage.mckinseyStatus` (EN/FR) and the content test.
