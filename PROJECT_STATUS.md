@@ -49,7 +49,7 @@ The first mobile run reported NO_LCP because the hero heading and lead faded in 
 
 ## Waiting on the owner
 
-0. Vercel asks for a billing address on the payment method (Dashboard → Settings → Billing). Add `https://hamzacherif.com` to the GitHub profile Website field and LinkedIn Contact info.
+0. Vercel asks for a billing address on the payment method (Dashboard → Settings → Billing). (GitHub profile Website and LinkedIn Contact info → Website (Portfolio) set to `https://hamzacherif.com` on 2026-12-04.)
 
 1. Confirm the public e-mail (`hamzacherif2005@gmail.com`) and the 🟡 items in `docs/CONTENT_INVENTORY.md`.
 2. Decide on a licence (currently none granted).
