@@ -15,6 +15,8 @@ _Last updated: 2026-12-04_
 - Tests: 32 unit, 96 e2e (smoke, features, responsive 320–1920, axe WCAG 2.2 AA tags in both themes, desktop + mobile)
 - Privacy gate script; Gitleaks + full test suite in CI
 - SEO for name queries: ProfilePage + Person + WebSite JSON-LD, per-section OG cards, favicon.ico + manifest icons, robots meta, host redirects ready for a custom domain, `tests/e2e/seo.spec.ts` crawl check (see `docs/SEO_GUIDE.md`)
+- Home refinements (2026-12-04): Lille local time rendered only once known in the browser (no `--:--` in static HTML, updates on the minute); hero CTA order "Download résumé" (primary) → flagship project (outline) → search (text link); plain-language line above the research summary; journey map with line-art coastline (`public/images/journey-land.svg`, Natural Earth public domain, `npm run make:map`), animated routes for the selected place, pulsing selected dot
+- CV ↔ site check (2026-12-04): no difference in figures, dates or experiences; only wording nuances (see `docs/CONTENT_INVENTORY.md`)
 - Docs: README, CLAUDE.md, architecture, design system, motion, adding content, deployment, security, content inventory, learning guide, design review
 
 ## Quality results (local, 2026-12-04)

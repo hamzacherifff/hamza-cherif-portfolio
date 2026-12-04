@@ -14,12 +14,17 @@ export function ContactBlock({ locale, headingLevel = 2 }: { locale: Locale; hea
   const [copied, setCopied] = useState(false);
   const [time, setTime] = useState<string | null>(null);
 
+  // The time only exists in the visitor's browser: nothing is rendered until it is known, so the
+  // static HTML never carries a placeholder. Re-renders on each minute boundary.
   useEffect(() => {
-    const fmt = new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : "en-GB", { hour: "2-digit", minute: "2-digit", timeZone: profile.timeZone });
-    const tick = () => setTime(fmt.format(new Date()));
+    const fmt = new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : "en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: profile.timeZone });
+    let id: number | undefined;
+    const tick = () => {
+      setTime(fmt.format(new Date()));
+      id = window.setTimeout(tick, 60_000 - (Date.now() % 60_000) + 50);
+    };
     tick();
-    const id = window.setInterval(tick, 30_000);
-    return () => window.clearInterval(id);
+    return () => window.clearTimeout(id);
   }, [locale]);
 
   const H = headingLevel === 1 ? "h1" : "h2";
@@ -74,8 +79,15 @@ export function ContactBlock({ locale, headingLevel = 2 }: { locale: Locale; hea
       </div>
 
       <div className="mt-10 flex items-center justify-between gap-4 font-mono text-xs text-muted">
-        <span>
-          {c.localTime}: <span className="text-fg tabular-nums">{time ?? "--:--"}</span>
+        <span className="min-h-[1lh]">
+          {time && (
+            <>
+              <time className="text-fg tabular-nums">
+                {time}
+              </time>
+              {c.localTime}
+            </>
+          )}
         </span>
         <Monogram className="h-6 w-auto text-faint" animated />
       </div>

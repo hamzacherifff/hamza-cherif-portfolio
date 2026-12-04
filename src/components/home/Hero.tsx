@@ -48,21 +48,25 @@ export function Hero({ locale }: { locale: Locale }) {
           </p>
 
           <div className="enter mt-9 flex flex-wrap items-center gap-3" style={{ ["--d" as string]: 540 }}>
+            <a
+              href={profile.cv[locale]}
+              download
+              className="group inline-flex h-12 items-center gap-2 rounded-full bg-fg px-6 text-[15px] font-medium text-bg shadow-[var(--shadow)] transition-transform active:scale-[0.97]"
+            >
+              <FileDown className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden />
+              {d.hero.ctaCv}
+            </a>
             <Link
               href={href(locale, "/work/internship-hunter-ai")}
               transitionTypes={["nav-forward"]}
-              className="group inline-flex h-12 items-center gap-2 rounded-full bg-fg px-6 text-[15px] font-medium text-bg transition-transform active:scale-[0.97]"
+              className="group inline-flex h-12 items-center gap-2 rounded-full border border-line-strong px-5 text-[15px] transition-colors hover:border-fg"
             >
               {d.hero.ctaWork}
               <ArrowRight className="size-4 transition-transform duration-300 ease-[var(--ease-out)] group-hover:translate-x-1" aria-hidden />
             </Link>
-            <a
-              href={profile.cv[locale]}
-              download
-              className="group inline-flex h-12 items-center gap-2 rounded-full border border-line-strong px-5 text-[15px] transition-colors hover:border-fg"
-            >
-              <FileDown className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden />
-              {d.hero.ctaCv}
+            <a href="#search" className="group inline-flex h-12 items-center gap-2 px-2 text-[15px] text-muted transition-colors hover:text-fg">
+              <ArrowDown className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden />
+              <span className="link-underline">{d.hero.scroll}</span>
             </a>
             <div className="flex items-center gap-1">
               <a
@@ -86,14 +90,6 @@ export function Hero({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          <a
-            href="#search"
-            className="enter group mt-auto hidden w-fit items-center gap-2 pt-12 font-mono text-xs text-muted hover:text-fg md:inline-flex"
-            style={{ ["--d" as string]: 700 }}
-          >
-            <ArrowDown className="size-3.5 transition-transform duration-500 group-hover:translate-y-1" aria-hidden />
-            {d.hero.scroll}
-          </a>
         </div>
 
         <div className="relative hidden md:col-span-5 md:block lg:col-span-5">

@@ -59,6 +59,7 @@ Legend: ✅ verified against a source · 🟡 written from the brief, owner shou
 | Deep Learning for Rough Volatility Models, group project, IMT Nord Europe, 2026–present, ongoing; neural surrogate of rough Bergomi, benchmark accuracy/efficiency; contributes to the deep learning component | CV | ✅ |
 | "Why it matters" paragraph | written for the site | 🟡 confirm |
 | Diagram labelled "Research overview, not results"; no results claimed | — | ✅ |
+| Plain-language line "can a neural network replace a Monte Carlo simulation for pricing options, keeping the accuracy while answering much faster?" — a question restating the `why` above, not a result | CV / research page | ✅ |
 
 ## Personal
 
@@ -72,3 +73,14 @@ Legend: ✅ verified against a source · 🟡 written from the brief, owner shou
 
 ⛔ PatternPulse, Meat Grill, Kalisept · ⛔ future projects (e.g. Atlas AI) · ⛔ phone, address, date of birth,
 passport/visa, transcripts · ⛔ private Internship Hunter repository content · ⛔ invented metrics, users or ROI.
+
+## CV ↔ site consistency (checked 2026-12-04)
+
+Both PDFs in `public/cv/` were compared line by line with `src/content/*` and `src/i18n/*`. Figures (3 tools,
+15–20 min, 20 · 5 · 17, 447, 122, 6,445, 92, 14, CGPA 3.43, TOEIC 960), dates and roles match exactly.
+Wording-only nuances, left as they are:
+
+- FR CV, volunteering: "soutien scolaire"; site FR: "soutien d’enfants en difficulté d’apprentissage" (matches the EN CV).
+- FR CV, Internship Hunter AI: "122 sources"; site: "122 job boards" (same figure).
+- The site gives more detail than the CV (TF-IDF and Reciprocal Rank Fusion in the benchmark, 121 companies in
+  10 countries, 6 h ingestion cadence, childhood in Riyadh); none contradicts it.

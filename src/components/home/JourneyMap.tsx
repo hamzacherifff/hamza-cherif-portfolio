@@ -4,17 +4,8 @@ import { useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
 import { places, route, type Place } from "@/content/journey";
+import { H, W, px, py } from "@/lib/journey-projection";
 import { StatusMark } from "../ui/Status";
-
-// Equirectangular projection cropped to the region that matters (lon −130…60, lat 15…60).
-const W = 760;
-const H = 300;
-const LON0 = -130;
-const LON1 = 60;
-const LAT0 = 60;
-const LAT1 = 15;
-const px = (lon: number) => ((lon - LON0) / (LON1 - LON0)) * W;
-const py = (lat: number) => ((LAT0 - lat) / (LAT0 - LAT1)) * H;
 
 function arc(a: Place, b: Place) {
   const x1 = px(a.lon);
@@ -28,71 +19,93 @@ function arc(a: Place, b: Place) {
 }
 
 /**
- * A graticule, not a coastline: an original, lightweight map that shows relative positions
- * and the order of the path without pretending to be a geographic atlas.
+ * Every place and label is visible at once; nothing needs a click to be read. The coastline is a
+ * static line-art file (public/images/journey-land.svg, Natural Earth, public domain) drawn through
+ * a CSS mask so it takes the theme colour and stays out of the JavaScript bundle.
+ * Motion is decorative only: arcs draw on scroll, the routes touching the selected place flow, the
+ * selected place pulses. All of it stops with reduced motion and pauses off-screen ([data-loop]).
  */
 export function JourneyMap({ locale }: { locale: Locale }) {
   const d = getDictionary(locale).journeySection;
   const byId = new Map(places.map((p) => [p.id, p]));
   const [active, setActive] = useState<string>("lille");
+  const [hover, setHover] = useState<string | null>(null);
+  const focus = hover ?? active;
   const current = byId.get(active)!;
 
   const segments = route.slice(1).map((id, i) => {
     const a = byId.get(route[i]!)!;
     const b = byId.get(id)!;
-    return { a, b, dashed: b.status === "conditional" || b.status === "upcoming", key: `${a.id}-${b.id}` };
+    return { a, b, dashed: b.status === "conditional" || b.status === "upcoming", key: `${a.id}-${b.id}`, live: a.id === focus || b.id === focus };
   });
 
   return (
     <div className="journey grid gap-8 lg:grid-cols-12" data-reveal>
       <div className="lg:col-span-8">
-        <div className="overflow-hidden rounded-[1.5rem] border border-line bg-bg">
-          <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={d.mapLabel}>
-            <defs>
-              <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse">
-                <circle cx="1" cy="1" r="0.8" fill="var(--line)" />
-              </pattern>
-            </defs>
-            <rect width={W} height={H} fill="url(#dots)" />
+        <div className="relative overflow-hidden rounded-[1.5rem] border border-line bg-bg" data-loop>
+          <div aria-hidden className="journey-land absolute inset-0" />
+          <svg viewBox={`0 0 ${W} ${H}`} className="relative block w-full" role="img" aria-label={d.mapLabel} onMouseLeave={() => setHover(null)}>
             {[-120, -90, -60, -30, 0, 30].map((lon) => (
               <g key={lon}>
-                <line x1={px(lon)} x2={px(lon)} y1={0} y2={H} stroke="var(--line)" strokeWidth="0.8" />
+                <line x1={px(lon)} x2={px(lon)} y1={0} y2={H} stroke="var(--line)" strokeWidth="0.6" strokeDasharray="1 4" />
                 <text x={px(lon) + 4} y={H - 8} fontSize="9" fill="var(--fg-faint)" fontFamily="var(--font-mono)">
                   {Math.abs(lon)}°{lon < 0 ? "W" : lon > 0 ? "E" : ""}
                 </text>
               </g>
             ))}
-            {[20, 30, 40, 50].map((lat) => (
+            {[20, 40, 60].map((lat) => (
               <g key={lat}>
-                <line x1={0} x2={W} y1={py(lat)} y2={py(lat)} stroke="var(--line)" strokeWidth="0.8" />
+                <line x1={0} x2={W} y1={py(lat)} y2={py(lat)} stroke="var(--line)" strokeWidth="0.6" strokeDasharray="1 4" />
                 <text x={4} y={py(lat) - 4} fontSize="9" fill="var(--fg-faint)" fontFamily="var(--font-mono)">
                   {lat}°N
                 </text>
               </g>
             ))}
             {segments.map((s, i) => (
-              <path
-                key={s.key}
-                d={arc(s.a, s.b)}
-                fill="none"
-                stroke={s.dashed ? "var(--fg-muted)" : "var(--accent)"}
-                strokeWidth={1.4}
-                strokeDasharray={s.dashed ? "3 5" : undefined}
-                className={s.dashed ? "" : "journey-arc"}
-                pathLength={s.dashed ? undefined : 1}
-                style={{ ["--i" as string]: i }}
-              />
+              <g key={s.key}>
+                <path
+                  d={arc(s.a, s.b)}
+                  fill="none"
+                  stroke={s.dashed ? "var(--fg-muted)" : "var(--accent)"}
+                  strokeWidth={s.live ? 1.8 : 1.3}
+                  strokeOpacity={s.live || s.dashed ? 1 : 0.75}
+                  strokeLinecap="round"
+                  strokeDasharray={s.dashed ? "3 5" : undefined}
+                  className={s.dashed ? (s.live ? "journey-march" : "") : "journey-arc"}
+                  pathLength={s.dashed ? undefined : 1}
+                  style={{ ["--i" as string]: i, transition: "stroke-width 300ms var(--ease-out)" }}
+                />
+                {s.live && !s.dashed && (
+                  // Travelling dots over a done route: shows direction without changing what is a fact.
+                  <path d={arc(s.a, s.b)} fill="none" stroke="var(--bg)" strokeWidth={1.8} strokeLinecap="round" strokeDasharray="0.1 7.9" className="journey-march" />
+                )}
+              </g>
             ))}
             {places.map((p) => {
-              const on = p.id === active;
+              const on = p.id === focus;
               const x = px(p.lon);
               const y = py(p.lat);
               const left = p.anchor === "left";
+              const open = p.status === "upcoming" || p.status === "conditional";
               return (
-                <g key={p.id}>
-                  {on && <circle cx={x} cy={y} r={11} fill="var(--accent-soft)" />}
-                  {p.status === "upcoming" || p.status === "conditional" ? (
-                    <circle cx={x} cy={y} r={4.5} fill="var(--bg)" stroke="var(--fg)" strokeWidth="1.5" strokeDasharray={p.status === "conditional" ? "2 2" : undefined} />
+                <g key={p.id} className="cursor-pointer" onMouseEnter={() => setHover(p.id)} onClick={() => setActive(p.id)}>
+                  <circle cx={x} cy={y} r={14} fill="transparent" />
+                  {on && (
+                    <>
+                      <circle cx={x} cy={y} r={12} fill="var(--accent-soft)" />
+                      <circle cx={x} cy={y} r={4.5} fill="var(--accent)" className="pulse-ring" style={{ transformBox: "fill-box", transformOrigin: "center" }} />
+                    </>
+                  )}
+                  {open ? (
+                    <circle
+                      cx={x}
+                      cy={y}
+                      r={4.5}
+                      fill="var(--bg)"
+                      stroke={on ? "var(--accent)" : "var(--fg)"}
+                      strokeWidth="1.5"
+                      strokeDasharray={p.status === "conditional" ? "2 2" : undefined}
+                    />
                   ) : (
                     <circle cx={x} cy={y} r={4.5} fill={on ? "var(--accent)" : "var(--fg)"} />
                   )}
@@ -101,8 +114,13 @@ export function JourneyMap({ locale }: { locale: Locale }) {
                     y={y + 4}
                     textAnchor={left ? "end" : "start"}
                     fontSize="12"
+                    fontWeight={on ? 500 : 400}
                     fill={on ? "var(--fg)" : "var(--fg-muted)"}
                     fontFamily="var(--font-sans)"
+                    paintOrder="stroke"
+                    stroke="var(--bg)"
+                    strokeWidth="3"
+                    strokeLinejoin="round"
                   >
                     {p.name[locale]}
                   </text>
@@ -125,7 +143,7 @@ export function JourneyMap({ locale }: { locale: Locale }) {
         <p className="eyebrow mb-3" id="journey-select">
           {d.select}
         </p>
-        <div role="radiogroup" aria-labelledby="journey-select" className="flex flex-wrap gap-2">
+        <div role="radiogroup" aria-labelledby="journey-select" className="flex flex-wrap gap-2" onMouseLeave={() => setHover(null)}>
           {places.map((p) => (
             <button
               key={p.id}
@@ -133,6 +151,7 @@ export function JourneyMap({ locale }: { locale: Locale }) {
               role="radio"
               aria-checked={p.id === active}
               onClick={() => setActive(p.id)}
+              onMouseEnter={() => setHover(p.id)}
               onKeyDown={(e) => {
                 const i = places.findIndex((x) => x.id === active);
                 if (e.key === "ArrowRight" || e.key === "ArrowDown") {
@@ -165,9 +184,17 @@ export function JourneyMap({ locale }: { locale: Locale }) {
         </div>
       </div>
       <style>{`
+        .journey-land { background: var(--line-strong); opacity: .75; -webkit-mask: url(/images/journey-land.svg) 0 0 / 100% 100% no-repeat; mask: url(/images/journey-land.svg) 0 0 / 100% 100% no-repeat; }
+        :root[data-theme="dark"] .journey-land { opacity: 1; }
         .js .journey .journey-arc { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s var(--ease-out); transition-delay: calc(var(--i) * 250ms + 200ms); }
         .js .journey[data-shown] .journey-arc { stroke-dashoffset: 0; }
-        @media (prefers-reduced-motion: reduce) { .js .journey .journey-arc { stroke-dashoffset: 0; transition: none; } }
+        .journey-march { animation: journey-march 1.6s linear infinite; }
+        .paused .journey-march { animation-play-state: paused; }
+        @keyframes journey-march { to { stroke-dashoffset: -16; } }
+        @media (prefers-reduced-motion: reduce) {
+          .js .journey .journey-arc { stroke-dashoffset: 0; transition: none; }
+          .journey-march { animation: none !important; }
+        }
       `}</style>
     </div>
   );

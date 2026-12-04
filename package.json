@@ -13,7 +13,8 @@
     "test:e2e": "playwright test",
     "check:content": "vitest run tests/unit/content.test.ts",
     "check:privacy": "python scripts/check-privacy.py",
-    "make:icons": "node scripts/make-icons.mjs"
+    "make:icons": "node scripts/make-icons.mjs",
+    "make:map": "node scripts/make-map.mjs"
   },
   "engines": {
     "node": ">=20.9"
@@ -35,8 +36,10 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.0",
     "tailwindcss": "^4.3.5",
+    "topojson-client": "^3.1.0",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "world-atlas": "^2.0.2"
   },
   "license": "UNLICENSED",
   "description": "Personal portfolio of Hamza Cherif: evidence-first, bilingual (EN/FR), with a live BM25 search over his work."

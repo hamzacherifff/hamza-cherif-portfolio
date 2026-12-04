@@ -105,6 +105,7 @@ const en = {
   researchSection: {
     eyebrow: "04 · Research",
     title: "Can a network price like a simulation, only faster?",
+    plain: "In plain words: can a neural network replace a Monte Carlo simulation for pricing options, keeping the accuracy while answering much faster?",
     cta: "Read the research overview",
     diagramLabel: "Research overview, not results",
   },
@@ -134,7 +135,7 @@ const en = {
     copied: "Copied",
     cvEn: "Résumé (English, PDF)",
     cvFr: "Résumé (French, PDF)",
-    localTime: "Local time in Lille",
+    localTime: ", local time in Lille",
   },
   footer: {
     built: "Designed and built with Next.js. Source on GitHub.",

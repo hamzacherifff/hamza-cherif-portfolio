@@ -54,6 +54,7 @@ export default async function Home({ params }: Props) {
             <h2 id="research-title" className="text-[clamp(1.9rem,3.6vw,2.9rem)] leading-[1.04] font-medium tracking-[-0.03em] text-balance">
               {d.researchSection.title}
             </h2>
+            <p className="mt-4 text-[17px] leading-relaxed text-fg">{d.researchSection.plain}</p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <StatusBadge kind="ongoing" locale={locale} />
               <span className="font-mono text-xs text-muted">{research.context[locale]}</span>

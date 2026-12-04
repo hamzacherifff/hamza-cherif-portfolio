@@ -107,6 +107,7 @@ const fr: Dictionary = {
   researchSection: {
     eyebrow: "04 · Recherche",
     title: "Un réseau peut-il valoriser comme une simulation, en plus rapide ?",
+    plain: "En clair : un réseau de neurones peut-il remplacer une simulation Monte Carlo pour valoriser des options, en gardant la précision mais en répondant beaucoup plus vite ?",
     cta: "Lire la présentation du projet",
     diagramLabel: "Présentation du projet, pas des résultats",
   },
@@ -136,7 +137,7 @@ const fr: Dictionary = {
     copied: "Copiée",
     cvEn: "CV (anglais, PDF)",
     cvFr: "CV (français, PDF)",
-    localTime: "Heure locale à Lille",
+    localTime: ", heure locale à Lille",
   },
   footer: {
     built: "Conçu et développé avec Next.js. Code source sur GitHub.",
