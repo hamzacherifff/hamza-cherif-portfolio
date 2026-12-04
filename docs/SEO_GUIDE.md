@@ -98,6 +98,9 @@ og:image and JSON-LD. It also checks the sitemap, robots and icons.
 
 ## 4. Google Search Console and indexing
 
+**Status (2026-12-04):** Domain property verified (TXT record on Vercel DNS, keep it). Sitemap submitted and read
+(16 pages). Indexing requested for the six URLs in step 4. Next: check Pages and Performance in a week.
+
 1. Go to <https://search.google.com/search-console> → Add property → **Domain** → `hamzacherif.com`.
 2. Google shows a TXT record like `google-site-verification=…`. Add it on Vercel:
    Dashboard → Domains → `hamzacherif.com` → DNS Records → Add → Type `TXT`, Name `@`, Value: the

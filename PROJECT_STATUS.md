@@ -33,6 +33,8 @@ _Last updated: 2026-12-04_
 - Live: https://hamzacherif.com (Vercel Hobby project `hamzacherif`, deploys from `main`). `www.` and `hamzacherif.vercel.app` 308 → canonical
 - Repo: https://github.com/hamzacherifff/hamza-cherif-portfolio (public, CI green: checks + gitleaks over full history)
 - Production run of smoke + axe suites (`E2E_BASE_URL=https://hamzacherif.vercel.app`): 68 / 68 passed
+- Search Console (2026-12-04): Domain property `hamzacherif.com` verified by DNS TXT; sitemap read OK (16 pages); indexing requested for `/en`, `/fr`, `/en/about`, `/fr/about`, `/en/work/internship-hunter-ai`, `/fr/work/internship-hunter-ai`
+- Production SEO crawl on hamzacherif.com: 16/16 pages 200, self-canonical, en/fr/x-default, og:image 200, no noindex; smoke + axe 68/68
 - Headers checked: `/` → 307 `/en`, CSP, X-Frame-Options DENY, HSTS (Vercel); canonical + sitemap use the production host
 
 PageSpeed Insights (Lighthouse), Performance / Accessibility / Best practices / SEO:
@@ -47,7 +49,7 @@ The first mobile run reported NO_LCP because the hero heading and lead faded in 
 
 ## Waiting on the owner
 
-0. Google Search Console: verify the Domain property (DNS TXT), submit the sitemap, request indexing (`docs/SEO_GUIDE.md` §4). Vercel also asks for a billing address on the payment method.
+0. Vercel asks for a billing address on the payment method (Dashboard → Settings → Billing). Add `https://hamzacherif.com` to the GitHub profile Website field and LinkedIn Contact info.
 
 1. Confirm the public e-mail (`hamzacherif2005@gmail.com`) and the 🟡 items in `docs/CONTENT_INVENTORY.md`.
 2. Decide on a licence (currently none granted).
