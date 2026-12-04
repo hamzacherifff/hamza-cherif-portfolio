@@ -27,6 +27,23 @@ _Last updated: 2026-12-04_
 | Privacy check | passed |
 | Lighthouse | measured on production via PageSpeed Insights, see below |
 
+## Production (2026-12-04)
+
+- Live: https://hamzacherif.vercel.app (Vercel Hobby project `hamzacherif`, deploys from `main`)
+- Repo: https://github.com/hamzacherifff/hamza-cherif-portfolio (public, CI green: checks + gitleaks over full history)
+- Production run of smoke + axe suites (`E2E_BASE_URL=https://hamzacherif.vercel.app`): 68 / 68 passed
+- Headers checked: `/` → 307 `/en`, CSP, X-Frame-Options DENY, HSTS (Vercel); canonical + sitemap use the production host
+
+PageSpeed Insights (Lighthouse), Performance / Accessibility / Best practices / SEO:
+
+| Page | Mobile | Desktop |
+| --- | --- | --- |
+| `/en` | 98 / 100 / 100 / 100 (an earlier run: 87, TBT 520 ms; scores vary by run) | 100 / 100 / 100 / 100 |
+| `/fr` | 98 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| `/en/work/internship-hunter-ai` | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+
+The first mobile run reported NO_LCP because the hero heading and lead faded in from opacity 0; they now rise without fading.
+
 ## Waiting on the owner
 
 1. Confirm the public e-mail (`hamzacherif2005@gmail.com`) and the 🟡 items in `docs/CONTENT_INVENTORY.md`.
