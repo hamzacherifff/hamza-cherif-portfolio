@@ -21,7 +21,7 @@ Legend: ✅ verified against a source · 🟡 written from the brief, owner shou
 | Imperial College London MSc AI Applications and Innovation, Sept. 2027–2028: **selected for double-degree nomination, admission pending**; shown dashed/"conditional", excluded from JSON-LD/SEO | CV + BRIEF | ✅ |
 | McKinsey Forward 2026: coursework completed, **certificate pending** | CV | ✅ |
 | Languages and levels (CEFR mapping from CV levels) | CV | ✅ |
-| Public e-mail `hamzacherif2005@gmail.com` | CV | 🟡 confirm this is the address to publish |
+| Public e-mail `contact@hamzacherif.com` (Zoho Mail on the owner's domain, set up and tested 2026-12-04; see `EMAIL_SETUP.md`) | Owner | ✅ |
 | Phone number | CV | ⛔ never published |
 
 ## Experience

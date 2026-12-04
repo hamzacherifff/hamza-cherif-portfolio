@@ -1,0 +1,18 @@
+{
+  "zone": "hamzacherif.com",
+  "taken": "2026-12-04 (before any email change)",
+  "authoritative_dns": "Vercel DNS (ns1.vercel-dns.com, ns2.vercel-dns.com); domain bought through Vercel",
+  "records": [
+    { "id": "rec_f1e7494029dfd63cf15ac0f7", "name": "@", "type": "ALIAS", "value": "e68772eb4dbded69.vercel-dns-017.com", "ttl": 60, "creator": "system" },
+    { "id": "rec_9cc6b68dd3d3779b60e37ae5", "name": "*", "type": "ALIAS", "value": "cname.vercel-dns-017.com.", "ttl": 60, "creator": "system" },
+    { "id": "rec_7bec97fcea18d7cfe8bbd87a", "name": "@", "type": "CAA", "value": "0 issue \"letsencrypt.org\"", "ttl": 60, "creator": "system" },
+    { "id": "rec_93e16278fea84c0447ff7f32", "name": "@", "type": "CAA", "value": "0 issue \"sectigo.com\"", "ttl": 60, "creator": "system" },
+    { "id": "rec_753522d973bd9b54d2259c5a", "name": "@", "type": "CAA", "value": "0 issue \"pki.goog\"", "ttl": 60, "creator": "system" },
+    { "id": "rec_43eaccc7e37fa674c34b7590", "name": "@", "type": "TXT", "value": "google-site-verification=sxJ8yF83XGtEcJqdEqCKYH6zpIouqoslp3GYp6knxCQ", "ttl": 60, "creator": "user (Search Console)" }
+  ],
+  "public_resolution": {
+    "A @": ["64.29.17.65", "216.198.79.65"],
+    "A www": ["64.29.17.65", "216.198.79.1"],
+    "MX": "none", "SPF": "none", "DKIM": "none", "DMARC": "none", "AAAA": "none"
+  }
+}

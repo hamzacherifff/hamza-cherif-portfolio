@@ -17,6 +17,7 @@ _Last updated: 2026-12-04_
 - SEO for name queries: ProfilePage + Person + WebSite JSON-LD, per-section OG cards, favicon.ico + manifest icons, robots meta, host redirects ready for a custom domain, `tests/e2e/seo.spec.ts` crawl check (see `docs/SEO_GUIDE.md`)
 - Home refinements (2026-12-04): Lille local time rendered only once known in the browser (no `--:--` in static HTML, updates on the minute); hero CTA order "Download résumé" (primary) → flagship project (outline) → search (text link); plain-language line above the research summary; journey map with line-art coastline (`public/images/journey-land.svg`, Natural Earth public domain, `npm run make:map`), animated routes for the selected place, pulsing selected dot
 - CV ↔ site check (2026-12-04): no difference in figures, dates or experiences; only wording nuances (see `docs/CONTENT_INVENTORY.md`)
+- Professional e-mail (2026-12-04): `contact@hamzacherif.com` on Zoho Mail Forever Free (EU), aliases `hc@` and `hello@`; MX, SPF, DKIM 2048-bit, DMARC `p=none`; tested end to end (SPF/DKIM/DMARC pass at Gmail, inbox). The site shows this address everywhere (footer, contact, palette, copy button, JSON-LD) via `profile.email`. See `EMAIL_SETUP.md`
 - Docs: README, CLAUDE.md, architecture, design system, motion, adding content, deployment, security, content inventory, learning guide, design review
 
 ## Quality results (local, 2026-12-04)
@@ -53,7 +54,7 @@ The first mobile run reported NO_LCP because the hero heading and lead faded in 
 
 0. Vercel asks for a billing address on the payment method (Dashboard → Settings → Billing). (GitHub profile Website and LinkedIn Contact info → Website (Portfolio) set to `https://hamzacherif.com` on 2026-12-04.)
 
-1. Confirm the public e-mail (`hamzacherif2005@gmail.com`) and the 🟡 items in `docs/CONTENT_INVENTORY.md`.
+1. Confirm the 🟡 items in `docs/CONTENT_INVENTORY.md`. Approve the CVs with `contact@hamzacherif.com` (prepared outside the repo) before `public/cv/` is replaced; enable 2FA on the Zoho account (see `EMAIL_SETUP.md`).
 2. Decide on a licence (currently none granted).
 3. When Imperial's decision arrives: set `imperialAdmission` in `src/content/education.ts`.
 4. When the McKinsey certificate arrives: update `aboutPage.mckinseyStatus` (EN/FR) and the content test.

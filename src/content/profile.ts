@@ -8,7 +8,7 @@ export const profile = {
   name: "Hamza Cherif",
   givenName: "Hamza",
   familyName: "Cherif",
-  email: "hamzacherif2005@gmail.com",
+  email: "contact@hamzacherif.com",
   github: "https://github.com/hamzacherifff",
   githubHandle: "hamzacherifff",
   linkedin: "https://www.linkedin.com/in/hamza--cherif/",
