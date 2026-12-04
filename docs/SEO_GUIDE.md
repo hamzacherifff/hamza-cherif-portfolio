@@ -17,6 +17,9 @@ pages, fake reviews or ratings, and any credential that is not established (Impe
 
 ## 1. Domain options
 
+**Decision:** `hamzacherif.com` was bought at Vercel on 2026-12-04 (renews 2027-12-04 at US$12.03).
+The table below is the comparison that led to it.
+
 Checked on 2026-12-04. Availability comes from each registry's RDAP. Prices come from the Vercel
 registrar API (signed in), the Porkbun public pricing API, and cfdomainpricing.com, an unofficial
 list of Cloudflare's at-cost prices. All prices are USD per year, excluding VAT.
@@ -72,7 +75,7 @@ Tests: `tests/unit/seo.test.ts` checks the structured data: same Person everywhe
 no noindex, self-canonical, hreflang, a title containing the name, a description, a reachable
 og:image and JSON-LD. It also checks the sitemap, robots and icons.
 
-## 3. Moving to the custom domain (after purchase)
+## 3. Moving to the custom domain (done 2026-12-04; kept as the runbook)
 
 1. **Buy** the domain at Vercel (Dashboard → Domains → search → buy) or in the project: Vercel
    project `hamzacherif` → Settings → Domains → Add → "Buy". Vercel then hosts its DNS. Nothing to

@@ -1,7 +1,7 @@
 # Hamza Cherif: portfolio
 
 Personal site of Hamza Cherif, engineering student in Data Science & AI (IMT Nord Europe).
-**Live:** <https://hamzacherif.vercel.app> · English and French · dark and light.
+**Live:** <https://hamzacherif.com> · English and French · dark and light.
 
 The site is built around one idea: **systems that show their work.** Its signature is *Search my work*,
 a BM25 search over everything on the site that runs in your browser with the same formula and parameters

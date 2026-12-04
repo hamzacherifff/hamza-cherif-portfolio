@@ -1,5 +1,5 @@
 // Lighthouse scores for a deployed URL via the public PageSpeed Insights API (Google runs Lighthouse).
-// Usage: node scripts/psi.mjs https://hamzacherif.vercel.app/en [more urls...]
+// Usage: node scripts/psi.mjs https://hamzacherif.com/en [more urls...]
 // Optional: PSI_KEY env var for a higher quota. Writes qa/lighthouse/psi-results.json.
 import { mkdirSync, writeFileSync } from "node:fs";
 

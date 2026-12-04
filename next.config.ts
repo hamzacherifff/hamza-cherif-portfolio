@@ -26,7 +26,7 @@ const nextConfig: NextConfig = {
    * (other *.vercel.app hosts) are untouched; Vercel already serves them with noindex.
    */
   async redirects() {
-    const canonical = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://hamzacherif.vercel.app");
+    const canonical = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://hamzacherif.com");
     const target = canonical.origin;
     const alternates = ["hamzacherif.vercel.app", canonical.host.startsWith("www.") ? canonical.host.slice(4) : `www.${canonical.host}`].filter(
       (h) => h !== canonical.host,

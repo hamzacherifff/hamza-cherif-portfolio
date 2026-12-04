@@ -28,7 +28,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     env:
-      NEXT_PUBLIC_SITE_URL: https://hamzacherif.vercel.app
+      NEXT_PUBLIC_SITE_URL: https://hamzacherif.com
       NEXT_TELEMETRY_DISABLED: 1
     steps:
       - uses: actions/checkout@v4

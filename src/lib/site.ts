@@ -4,7 +4,7 @@ import type { Locale } from "@/i18n/config";
  * Canonical origin. Changing domains is one setting: NEXT_PUBLIC_SITE_URL on Vercel (see docs/SEO_GUIDE.md).
  * Canonical links, hreflang, sitemap, robots, Open Graph and JSON-LD all derive from it.
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://hamzacherif.vercel.app").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://hamzacherif.com").replace(/\/$/, "");
 export const SITE_HOST = new URL(SITE_URL).host;
 
 /** The Vercel production host. Once a custom domain is canonical, it permanently redirects there. */
